@@ -968,7 +968,7 @@
         "drivers": 20
       },
       "Alice": {
-        "dnf": "Stroll",
+        "dnf": "Bottas",
         "winner": "Antonelli",
         "flags": 0,
         "drivers": 21
@@ -1368,11 +1368,12 @@
     {
       "id": 24,
       "flags": 1,
-      "drivers": 21,
+      "drivers": 20,
       "winner": "",
       "team": "",
       "dnfs": [
-        "Lindblad"
+        "Lindblad",
+        "Bottas"
       ],
       "race": "Abu Dhabi",
       "status": "started",
