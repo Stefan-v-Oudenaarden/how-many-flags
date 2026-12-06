@@ -30,6 +30,9 @@ export type predictionScores = {
   totalScore: number;
 };
 
+// Round half up to one decimal; toFixed strips float noise (8.35 * 10 = 83.49999999999999).
+export const roundRating = (r: number) => Math.round(+(r * 10).toFixed(6)) / 10;
+
 @Injectable({
   providedIn: 'root',
 })
@@ -123,7 +126,7 @@ export class ScoreV1Service {
       const ratingsTotal = ratings.reduce((acc, current) => acc + current, 0);
       var averageRating = ratingsTotal / ratingsCount;
 
-      seasonRatings[race.id] = averageRating;
+      seasonRatings[race.id] = roundRating(averageRating);
       seasonScores[race.id] = racePredictionsScores;
     }
 

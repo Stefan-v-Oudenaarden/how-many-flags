@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 
 import { AvatarService } from '../../services/avatar.service';
-import { racePredictionScores, totalPredictionScores } from '../../services/score-v1.service';
+import { racePredictionScores } from '../../services/score-v1.service';
 import { scoreLine } from '../scoreblock-hero-v1/scoreblock-hero-v1.component';
 import { HlmIcon } from '@spartan-ng/helm/icon';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -16,7 +16,8 @@ import { lucideAlertTriangle } from '@ng-icons/lucide';
   styleUrl: './scoreblock-v1.component.css',
 })
 export class ScoreblockV1Component {
-  public scores = input.required<totalPredictionScores>();
+  // Any per-player numbers keyed by selectedScore, e.g. predictionScores or { rating }.
+  public scores = input.required<Record<string, Record<string, number>>>();
   public lastRaceScores = input<racePredictionScores>();
 
   public displayTop = input<boolean>(true);
@@ -26,9 +27,7 @@ export class ScoreblockV1Component {
   public displayIconStyle = input<string>('bg-linear-to-r from-yellow-400 to-orange-500');
   public displaySize = input<'small' | 'large'>('large');
 
-  public selectedScore = input.required<
-    'driverScore' | 'flagScore' | 'winnerScore' | 'dnfScore' | 'totalScore'
-  >();
+  public selectedScore = input.required<string>();
 
   public scoreLines = computed(() => {
     let scoreLines: scoreLine[] = [];
@@ -46,12 +45,9 @@ export class ScoreblockV1Component {
         }
       }
 
-      let scoreType = this.scores()[name];
-      let scoreIndex = this.selectedScore() as keyof typeof scoreType;
-
       scoreLines.push({
         name: name,
-        score: this.scores()[name][scoreIndex],
+        score: this.scores()[name][this.selectedScore()],
         difference: diff,
       });
     }

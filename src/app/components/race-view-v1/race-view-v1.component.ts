@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { racePredictionScores } from '../../services/score-v1.service';
+import { racePredictionScores, roundRating } from '../../services/score-v1.service';
 import { RacePredictionsV1, RaceResultV1 } from '../../services/race-results-v1.service';
 import { ScoreblockV1Component } from '../scoreblock-v1/scoreblock-v1.component';
 import { isEmpty } from 'rxjs';
@@ -21,6 +21,19 @@ export class RaceViewV1Component {
   public predictions = input.required<RacePredictionsV1>();
   public participants = input.required<string[]>();
   public displaySize = input<'small' | 'large'>('large');
+
+  public ratings = computed(() => {
+    const ratings: Record<string, { rating: number }> = {};
+    for (const [name, p] of Object.entries(this.predictions())) {
+      if (p.rating) ratings[name] = { rating: p.rating };
+    }
+    return ratings;
+  });
+
+  public averageRating = computed(() => {
+    const values = Object.values(this.ratings()).map((r) => r.rating);
+    return roundRating(values.reduce((a, b) => a + b, 0) / values.length);
+  });
 
   isEmpty(object: any): boolean {
     return Object.keys(object).length === 0;

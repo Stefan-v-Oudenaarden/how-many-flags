@@ -6,7 +6,6 @@ import {
   lucideAlertTriangle,
   lucideCircleCheckBig,
   lucideHourglass,
-  lucidePencilRuler,
   lucidePlusCircle,
   lucideXSquare,
 } from '@ng-icons/lucide';
@@ -36,13 +35,11 @@ import {
   seasonRaceRatings,
   totalPredictionScores,
 } from '../../services/score-v1.service';
-import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-season-2025',
   imports: [
     CommonModule,
-    RouterLink,
 
     HlmCardImports,
     TopNavComponent,
@@ -58,7 +55,6 @@ import { RouterLink } from '@angular/router';
   ],
   providers: [
     provideIcons({
-      lucidePencilRuler,
       lucideCircleCheckBig,
       lucideHourglass,
       lucideAlertTriangle,
@@ -196,7 +192,7 @@ export class SeasonV1Component {
         allRatings.push(r);
       }
     }
-    allRatings.sort();
+    allRatings.sort((a, b) => a - b);
 
     this.maxRaceRating.set(allRatings[allRatings.length - 1]);
     this.minRaceRating.set(allRatings[0]);

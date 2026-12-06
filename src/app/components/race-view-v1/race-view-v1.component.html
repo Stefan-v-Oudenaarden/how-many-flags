@@ -89,6 +89,16 @@
               <div>{{ listToHtmlString(results().dnfs) }}</div>
             </td>
           </tr>
+          @if (!isEmpty(ratings())) {
+          <tr class="hover:bg-gray-50 transition-colors">
+            <td class="px-6 py-3 text-left text-sm font-semibold text-gray-700 align-top">
+              Rating
+            </td>
+            <td class="px-6 py-3 text-left text-sm text-gray-900 align-top">
+              <div>{{ averageRating() }}</div>
+            </td>
+          </tr>
+          }
         </tbody>
       </table>
       @if(results().notes && results().notes.length > 1) {
@@ -205,7 +215,7 @@
 
 @if(!isEmpty(scores())) {
 <!-- Scores-->
-<div class="space-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+<div class="space-4 grid grid-cols-2 md:grid-cols-3 gap-4">
   <app-scoreblock-v1
     [scores]="scores()"
     [displayTop]="false"
@@ -255,6 +265,18 @@
     displayIcon="icons/car-crash.svg"
     displayIconStyle="bg-gray-500"
   ></app-scoreblock-v1>
+
+  @if (!isEmpty(ratings())) {
+  <app-scoreblock-v1
+    [scores]="ratings()"
+    [displayTop]="false"
+    [displaySize]="displaySize()"
+    selectedScore="rating"
+    displayName="Rating"
+    displayIcon="icons/star-sharp.svg"
+    displayIconStyle="bg-purple-500"
+  ></app-scoreblock-v1>
+  }
 </div>
 
 }

@@ -17,14 +17,6 @@ export const routes: Routes = [
       import('./pages/season-v1/season-v1.component').then((m) => m.SeasonV1Component),
   },
   {
-    path: 'edit/:id',
-    title: 'How Many Flags',
-    loadComponent: () =>
-      import('./pages/data-editor-v1/data-editor-v1.component').then(
-        (m) => m.DataEditorV1Component
-      ),
-  },
-  {
     path: 'legacy',
     title: 'Legacy Seasons',
     loadComponent: () =>
