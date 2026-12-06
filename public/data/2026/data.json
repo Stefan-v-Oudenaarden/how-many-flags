@@ -449,13 +449,15 @@
         "dnf": "Stroll",
         "winner": "Norris",
         "flags": 2,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 5
       },
       "Morrigan": {
         "dnf": "Perez",
         "winner": "Norris",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 5
       },
       "Alice": {
         "dnf": "Alonso",
@@ -467,13 +469,15 @@
         "dnf": "Albon",
         "winner": "Leclerc",
         "flags": 2,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 4
       },
       "Ben": {
         "dnf": "Albon",
         "winner": "Leclerc",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 4
       }
     },
     "13": {
@@ -487,31 +491,36 @@
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 0,
-        "drivers": 20
+        "drivers": 20,
+        "rating": 6
       },
       "Morrigan": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 6
       },
       "Alice": {
         "dnf": "Bottas",
         "winner": "Norris",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 6
       },
       "Shaun": {
         "dnf": "Bottas",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 6
       },
       "Ben": {
         "dnf": "Perez",
         "winner": "Russell",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 7
       }
     },
     "14": {
@@ -525,31 +534,36 @@
         "dnf": "Russell",
         "winner": "Gasly",
         "flags": 3,
-        "drivers": 16
+        "drivers": 16,
+        "rating": 8
       },
       "Morrigan": {
         "dnf": "Gasly",
         "winner": "Russell",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 8
       },
       "Alice": {
         "dnf": "Stroll",
         "winner": "Leclerc",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 8
       },
       "Shaun": {
         "dnf": "Nobody",
         "winner": "Russell",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 8
       },
       "Ben": {
         "dnf": "Perez",
         "winner": "Leclerc",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 9
       }
     },
     "15": {
@@ -569,7 +583,8 @@
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 3,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 4
       },
       "Alice": {
         "dnf": "Antonelli",
@@ -581,13 +596,15 @@
         "dnf": "Sainz",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 5
       },
       "Ben": {
         "dnf": "Bottas",
         "winner": "Hamilton",
         "flags": 3,
-        "drivers": 15
+        "drivers": 15,
+        "rating": 4
       }
     },
     "16": {
@@ -601,13 +618,15 @@
         "dnf": "Stroll",
         "winner": "Piastri",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 6
       },
       "Morrigan": {
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 6
       },
       "Alice": {
         "dnf": "Alonso",
@@ -619,13 +638,15 @@
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 6
       },
       "Ben": {
         "dnf": "Bottas",
         "winner": "Russell",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 7
       }
     },
     "17": {
@@ -639,31 +660,36 @@
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 3,
-        "drivers": 16
+        "drivers": 16,
+        "rating": 8
       },
       "Morrigan": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 8
       },
       "Alice": {
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 9
       },
       "Shaun": {
         "dnf": "Alonso",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 8
       },
       "Ben": {
         "dnf": "Perez",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 9
       }
     },
     "18": {
@@ -677,31 +703,36 @@
         "dnf": "Russell",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 5
       },
       "Morrigan": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 4
       },
       "Alice": {
         "dnf": "Perez",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 3
       },
       "Shaun": {
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 16
+        "drivers": 16,
+        "rating": 3
       },
       "Ben": {
         "dnf": "Bottas",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 20
+        "drivers": 20,
+        "rating": 3
       }
     },
     "19": {
@@ -715,31 +746,36 @@
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 0,
-        "drivers": 20
+        "drivers": 20,
+        "rating": 5
       },
       "Morrigan": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 20
+        "drivers": 20,
+        "rating": 5
       },
       "Alice": {
         "dnf": "Bottas",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 4
       },
       "Shaun": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 4
       },
       "Ben": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 5
       }
     },
     "20": {
@@ -753,7 +789,8 @@
         "dnf": "Russell",
         "winner": "Verstappen",
         "flags": 0,
-        "drivers": 20
+        "drivers": 20,
+        "rating": 7
       },
       "Morrigan": {
         "dnf": "Hirakawa",
@@ -765,19 +802,22 @@
         "dnf": "Alonso",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 8
       },
       "Shaun": {
         "dnf": "Bottas",
         "winner": "Russell",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 7
       },
       "Ben": {
         "dnf": "Stroll",
         "winner": "Hamilton",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 7
       }
     },
     "21": {
@@ -791,7 +831,8 @@
         "dnf": "Stroll",
         "winner": "Norris",
         "flags": 3,
-        "drivers": 16
+        "drivers": 16,
+        "rating": 8
       },
       "Morrigan": {
         "dnf": "Stroll",
@@ -803,19 +844,22 @@
         "dnf": "Bottas",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 7
       },
       "Shaun": {
         "dnf": "Nobody",
         "winner": "Antonelli",
         "flags": 3,
-        "drivers": 15
+        "drivers": 15,
+        "rating": 8
       },
       "Ben": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 3,
-        "drivers": 15
+        "drivers": 15,
+        "rating": 7
       }
     },
     "22": {
@@ -829,31 +873,36 @@
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 9
       },
       "Alice": {
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 10
       },
       "Ben": {
         "dnf": "Alonso",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 10
       },
       "Shaun": {
         "dnf": "Bortoleto",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 9
       },
       "Morrigan": {
         "dnf": "Bottas",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 9
       }
     },
     "23": {
@@ -867,31 +916,36 @@
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 5
       },
       "Morrigan": {
         "dnf": "Stroll",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 19
+        "drivers": 19,
+        "rating": 4
       },
       "Alice": {
         "dnf": "Bottas",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 3
       },
       "Shaun": {
         "dnf": "Nobody",
         "winner": "Antonelli",
         "flags": 1,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 3
       },
       "Ben": {
         "dnf": "Stroll",
         "winner": "Russell",
         "flags": 1,
-        "drivers": 20
+        "drivers": 20,
+        "rating": 3
       }
     },
     "24": {
