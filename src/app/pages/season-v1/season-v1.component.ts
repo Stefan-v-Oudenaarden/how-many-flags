@@ -25,6 +25,7 @@ import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 
 import { RaceViewV1Component } from '../../components/race-view-v1/race-view-v1.component';
+import { SeasonReplayV1Component } from '../../components/season-replay-v1/season-replay-v1.component';
 import { ScoreblockHeroV1Component } from '../../components/scoreblock-hero-v1/scoreblock-hero-v1.component';
 import { ScoreblockV1Component } from '../../components/scoreblock-v1/scoreblock-v1.component';
 import { TopNavComponent } from '../../components/top-nav/top-nav.component';
@@ -62,6 +63,7 @@ import { RouterLink } from '@angular/router';
     ScoreblockHeroV1Component,
     ScoreblockV1Component,
     RaceViewV1Component,
+    SeasonReplayV1Component,
     HlmIcon,
     NgIcon,
     HlmEmptyImports,

@@ -1,0 +1,30 @@
+/* Native range thumbs (~16px) stop half a thumb short of each end; widen the track by that
+   so the thumb centre at min/max lands on the plot's first/last race. */
+.replay-slider {
+  margin-inline: -8px;
+}
+
+.standing-row {
+  height: 48px;
+  transition: transform 400ms ease; /* SHUFFLE_MS */
+}
+
+.award {
+  animation: award-pop 400ms ease-out both;
+}
+
+@keyframes award-pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standing-row {
+    transition: none;
+  }
+  .award {
+    animation: none;
+  }
+}

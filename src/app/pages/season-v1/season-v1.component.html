@@ -23,6 +23,7 @@
           <button hlmTabsTrigger="Last Race" class="cursor-pointer">Last Race</button>
         }
         <button hlmTabsTrigger="Races" class="cursor-pointer">Races</button>
+        <button hlmTabsTrigger="Instant Replay" class="cursor-pointer">Instant Replay</button>
       </hlm-tabs-list>
 
       <div hlmTabsContent="Standings">
@@ -693,6 +694,19 @@
               </section>
             }
           </div>
+        }
+      </div>
+      <div hlmTabsContent="Instant Replay">
+        @defer (on viewport) {
+          @if (raceDataService.DataLoaded()) {
+            <app-season-replay-v1
+              [seasonScores]="seasonScores()"
+              [results]="raceDataService.Datasets()[selectedYear()].results"
+              [seasonFinished]="seasonFinished()"
+            />
+          }
+        } @placeholder {
+          <div class="h-96"></div>
         }
       </div>
     </hlm-tabs>
