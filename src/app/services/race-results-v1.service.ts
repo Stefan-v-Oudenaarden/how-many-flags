@@ -1,5 +1,6 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { forkJoin } from 'rxjs';
 
 export type DriverV1 = {
   name: string;
@@ -53,6 +54,7 @@ export interface DataSetV1 {
   drivers: string[];
   teams: string[];
   driverOverrides: DriversTableOverridesV1;
+  finished: boolean;
 }
 
 export interface DataSetsV1 {
@@ -60,9 +62,29 @@ export interface DataSetsV1 {
 }
 
 type YearDataV1 = {
+  finished?: boolean;
   predictions: SeasonPredictionsV1;
   results: SeasonResultV1;
 };
+
+function BuildDataSet(
+  data: YearDataV1,
+  driversWithTeams: DriversTableV1,
+  driverOverrides: DriversTableOverridesV1,
+): DataSetV1 {
+  const drivers = [...new Set(driversWithTeams.map((d) => d.name))].sort();
+  drivers.push('Nobody');
+
+  return {
+    predictions: data.predictions,
+    results: data.results,
+    driversWithTeams,
+    drivers,
+    teams: [...new Set(driversWithTeams.map((d) => d.team))].sort(),
+    driverOverrides,
+    finished: data.finished ?? false,
+  };
+}
 
 @Injectable({
   providedIn: 'root',
@@ -73,98 +95,39 @@ export class FlagsDataServiceV1 {
   public years: string[] = ['2025', '2026'];
 
   public Datasets = signal<DataSetsV1>({});
-  public DataLoaded = computed(() => {
-    return this.DatasetsLoaded() === 6;
-  });
-  private DatasetsLoaded = signal<number>(0);
+  public DataLoaded = signal(false);
+  public DataLoadError = signal(false);
 
   constructor() {
-    this.Datasets.set({
-      '2025': {
-        predictions: {},
-        results: [],
-        driversWithTeams: [],
-        drivers: [],
-        teams: [],
-        driverOverrides: [],
-      },
-      '2026': {
-        predictions: {},
-        results: [],
-        driversWithTeams: [],
-        drivers: [],
-        teams: [],
-        driverOverrides: [],
-      },
-    });
-
-    this.http.get<YearDataV1>('data/2025/data.json').subscribe((data) => {
-      this.LoadYearData('2025', data);
-      this.DatasetsLoaded.set(this.DatasetsLoaded() + 1);
-    });
-
-    this.http.get<DriversTableV1>('data/2025/drivers.json').subscribe((driversWithTeams) => {
-      this.LoadDriversTable('2025', driversWithTeams);
-      this.DatasetsLoaded.set(this.DatasetsLoaded() + 1);
-    });
-
-    this.http
-      .get<DriversTableOverridesV1>('data/2025/driver-overrides.json')
-      .subscribe((overrides) => {
-        this.LoadDriversTableOverrides('2025', overrides);
-        this.DatasetsLoaded.set(this.DatasetsLoaded() + 1);
-      });
-
-    this.http.get<YearDataV1>('data/2026/data.json').subscribe((data) => {
-      this.LoadYearData('2026', data);
-      this.DatasetsLoaded.set(this.DatasetsLoaded() + 1);
-    });
-
-    this.http.get<DriversTableV1>('data/2026/drivers.json').subscribe((driversWithTeams) => {
-      this.LoadDriversTable('2026', driversWithTeams);
-      this.DatasetsLoaded.set(this.DatasetsLoaded() + 1);
-    });
-    this.http
-      .get<DriversTableOverridesV1>('data/2026/driver-overrides.json')
-      .subscribe((overrides) => {
-        this.LoadDriversTableOverrides('2026', overrides);
-        this.DatasetsLoaded.set(this.DatasetsLoaded() + 1);
-      });
-  }
-
-  LoadYearData(year: string, data: YearDataV1) {
-    let datasets = this.Datasets();
-    datasets[year].predictions = data.predictions;
-    datasets[year].results = data.results;
-
-    this.Datasets.set(datasets);
-  }
-
-  LoadDriversTable(year: string, driversWithTeams: DriversTableV1) {
-    let datasets = this.Datasets();
-    datasets[year].driversWithTeams = driversWithTeams;
-
-    let drivers = new Set<string>();
-    let teams = new Set<string>();
-
-    for (let pair of driversWithTeams) {
-      drivers.add(pair.name);
-      teams.add(pair.team);
+    const empty: DataSetsV1 = {};
+    for (const year of this.years) {
+      empty[year] = BuildDataSet({ predictions: {}, results: [] }, [], []);
     }
+    this.Datasets.set(empty);
 
-    let sortedDrivers = [...drivers].sort();
-    sortedDrivers.push('Nobody');
-
-    datasets[year].drivers = sortedDrivers;
-    datasets[year].teams = [...teams].sort();
-
-    this.Datasets.set({ ...datasets });
-  }
-
-  LoadDriversTableOverrides(year: string, overrides: DriversTableOverridesV1) {
-    let datasets = this.Datasets();
-    datasets[year].driverOverrides = overrides;
-    this.Datasets.set({ ...datasets });
+    // Wait for every file of every year, then set Datasets once, so response order can't matter.
+    forkJoin(
+      this.years.map((year) =>
+        forkJoin({
+          data: this.http.get<YearDataV1>(`data/${year}/data.json`),
+          drivers: this.http.get<DriversTableV1>(`data/${year}/drivers.json`),
+          overrides: this.http.get<DriversTableOverridesV1>(`data/${year}/driver-overrides.json`),
+        }),
+      ),
+    ).subscribe({
+      next: (perYear) => {
+        const datasets: DataSetsV1 = {};
+        perYear.forEach(({ data, drivers, overrides }, i) => {
+          datasets[this.years[i]] = BuildDataSet(data, drivers, overrides);
+        });
+        this.Datasets.set(datasets);
+        this.DataLoaded.set(true);
+      },
+      error: (err) => {
+        console.error('Failed to load season data', err);
+        this.DataLoadError.set(true);
+      },
+    });
   }
 
   DriverToTeam(year: string, id: number, driver: string): string {
@@ -242,8 +205,14 @@ export class FlagsDataServiceV1 {
     this.Datasets.set({ ...dataSets });
   }
 
+  SetSeasonFinished(year: string, finished: boolean) {
+    const datasets = this.Datasets();
+    this.Datasets.set({ ...datasets, [year]: { ...datasets[year], finished } });
+  }
+
   ExportYearData(year: string): string {
     const data: YearDataV1 = {
+      finished: this.Datasets()[year].finished,
       predictions: this.Datasets()[year].predictions,
       results: this.Datasets()[year].results,
     };

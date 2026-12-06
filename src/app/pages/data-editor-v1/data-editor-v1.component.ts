@@ -12,6 +12,7 @@ import { DialogRef } from '@ngneat/dialog';
 import { BrnDialogImports } from '@spartan-ng/brain/dialog';
 import { BrnSelectImports } from '@spartan-ng/brain/select';
 import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { HlmIcon } from '@spartan-ng/helm/icon';
@@ -42,6 +43,7 @@ interface Data {
     PredictionEditorComponent,
     ResultEditorComponent,
     HlmCardImports,
+    HlmCheckboxImports,
     BrnDialogImports,
     HlmDialogImports,
     BrnSelectImports,

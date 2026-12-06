@@ -10,7 +10,6 @@ import {
   lucideHourglass,
   lucidePencilRuler,
   lucidePlusCircle,
-  lucideEye,
   lucideXSquare,
 } from '@ng-icons/lucide';
 import { DialogService } from '@ngneat/dialog';
@@ -75,7 +74,6 @@ import { RouterLink } from '@angular/router';
       lucideHourglass,
       lucideAlertTriangle,
       lucidePlusCircle,
-      lucideEye,
       lucideXSquare,
     }),
   ],
@@ -106,6 +104,9 @@ export class SeasonV1Component {
 
     return recentYear;
   });
+  public seasonFinished = computed(
+    () => this.raceDataService.Datasets()[this.selectedYear()].finished,
+  );
   public raceIds = signal<{ name: string; id: string }[]>([]);
   public seasonScores = signal<seasonPredictionScores>({});
   public totalScores = signal<totalPredictionScores>({});
@@ -119,6 +120,10 @@ export class SeasonV1Component {
   public lastRaceResults = signal<RaceResultV1>({} as any);
   public lastRacePrediction = signal<RacePredictionsV1>({});
   public lastRaceParticipants = signal<string[]>([]);
+  // Final standings don't show last-race "+N" gains.
+  public standingsLastRaceScores = computed(() =>
+    this.seasonFinished() ? undefined : this.lastRaceScores(),
+  );
 
   public displayedRaceScores = signal<racePredictionScores>({});
   public displayedRaceResults = signal<RaceResultV1>({} as any);

@@ -26,6 +26,13 @@
         >
           <ng-icon hlmIcon name="lucidePlusCircle" />
         </button>
+        <label class="ml-4 flex items-center gap-2 cursor-pointer text-sm font-medium">
+          <hlm-checkbox
+            [checked]="raceDataService.Datasets()[selectedYear()].finished"
+            (checkedChange)="raceDataService.SetSeasonFinished(selectedYear(), $event)"
+          />
+          Season finished
+        </label>
         <button
           (click)="ExportSeasonData()"
           class="absolute right-12 bg-transparent hover:bg-blue-500 text-blue-700 font-semibold hover:text-white px-3 h-8.5 py-1 border border-blue-500 hover:border-transparent rounded"
