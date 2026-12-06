@@ -1,7 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Component, computed, effect, inject, input, signal, TemplateRef } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 
 import {
@@ -13,14 +11,9 @@ import {
   lucideXSquare,
 } from '@ng-icons/lucide';
 import { DialogService } from '@ngneat/dialog';
-import { BrnDialogImports, BrnDialogState } from '@spartan-ng/brain/dialog';
-import { BrnSelectImports } from '@spartan-ng/brain/select';
 import { HlmCardImports } from '@spartan-ng/helm/card';
-import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { HlmIcon } from '@spartan-ng/helm/icon';
-import { HlmInputImports } from '@spartan-ng/helm/input';
-import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 
@@ -49,17 +42,11 @@ import { RouterLink } from '@angular/router';
   selector: 'app-season-2025',
   imports: [
     CommonModule,
-    FormsModule,
     RouterLink,
 
     HlmCardImports,
-    BrnDialogImports,
-    HlmDialogImports,
-    BrnSelectImports,
-    HlmSelectImports,
     TopNavComponent,
     HlmTabsImports,
-    HlmInputImports,
     ScoreblockHeroV1Component,
     ScoreblockV1Component,
     RaceViewV1Component,
@@ -86,7 +73,6 @@ export class SeasonV1Component {
   readonly id = input<string>();
 
   public raceDataService = inject(FlagsDataServiceV1);
-  public BreakpointObserver = inject(BreakpointObserver);
   public avatars = inject(AvatarService);
   public scoreService = inject(ScoreV1Service);
   private dialogService = inject(DialogService);
@@ -115,8 +101,8 @@ export class SeasonV1Component {
   public raceRatings = signal<seasonRaceRatings>({});
   public maxRaceRating = signal<number>(Number.MAX_VALUE);
   public minRaceRating = signal<number>(Number.MIN_VALUE);
-  public raceDisplayModalIsOpen = signal<BrnDialogState>('closed');
-  public smallPhone = signal<boolean>(false);
+  // CDK Breakpoints.Small/XSmall upper bound.
+  private smallPhoneQuery = matchMedia('(max-width: 959.98px)');
 
   public lastRaceScores = signal<racePredictionScores>({});
   public lastRaceResults = signal<RaceResultV1>({} as any);
@@ -137,10 +123,6 @@ export class SeasonV1Component {
   constructor() {
     effect(() => {
       this.UpdateData(this.raceDataService.Datasets());
-    });
-
-    this.BreakpointObserver.observe([Breakpoints.Small, Breakpoints.XSmall]).subscribe((r) => {
-      this.smallPhone.set(r.breakpoints[Breakpoints.Small] || r.breakpoints[Breakpoints.XSmall]);
     });
   }
 
@@ -245,10 +227,7 @@ export class SeasonV1Component {
 
     this.displayedRaceParticipants.set(Object.keys(this.displayedRacePrediction()));
 
-    console.log(this.smallPhone());
-
-    if (this.smallPhone()) {
-      console.log('opening small');
+    if (this.smallPhoneQuery.matches) {
       this.dialogService.open(tpl, {
         size: 'fullScreen',
         id: 'raceViewModal',
