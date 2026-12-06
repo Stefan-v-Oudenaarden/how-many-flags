@@ -1367,11 +1367,13 @@
     },
     {
       "id": 24,
-      "flags": 0,
-      "drivers": 22,
+      "flags": 1,
+      "drivers": 21,
       "winner": "",
       "team": "",
-      "dnfs": [],
+      "dnfs": [
+        "Lindblad"
+      ],
       "race": "Abu Dhabi",
       "status": "started",
       "title": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026"
