@@ -950,10 +950,40 @@
     },
     "24": {
       "Pidgeons": {
-        "dnf": "",
-        "winner": "",
+        "dnf": "Albon",
+        "winner": "Antonelli",
+        "flags": 2,
+        "drivers": 17
+      },
+      "MoonWolf": {
+        "dnf": "Stroll",
+        "winner": "Verstappen",
+        "flags": 1,
+        "drivers": 18
+      },
+      "Morrigan": {
+        "dnf": "Stroll",
+        "winner": "Verstappen",
+        "flags": 1,
+        "drivers": 20
+      },
+      "Alice": {
+        "dnf": "Stroll",
+        "winner": "Antonelli",
         "flags": 0,
-        "drivers": 22
+        "drivers": 21
+      },
+      "Shaun": {
+        "dnf": "Stroll",
+        "winner": "Verstappen",
+        "flags": 1,
+        "drivers": 18
+      },
+      "Ben": {
+        "dnf": "Alonso",
+        "winner": "Verstappen",
+        "flags": 2,
+        "drivers": 17
       }
     }
   },
@@ -1343,7 +1373,7 @@
       "team": "",
       "dnfs": [],
       "race": "Abu Dhabi",
-      "status": "ready",
+      "status": "started",
       "title": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026"
     }
   ]
