@@ -128,15 +128,11 @@ export class SeasonV1Component {
   public displayedRacePrediction = signal<RacePredictionsV1>({});
   public displayedRaceParticipants = signal<string[]>([]);
 
-  public dataLoaded = false;
-
   constructor() {
     effect(() => {
       this.UpdateData(this.raceDataService.Datasets());
     });
   }
-
-  ngOnInit() {}
 
   UpdateData(data: DataSetsV1) {
     let raceIds: { name: string; id: string }[] = [];

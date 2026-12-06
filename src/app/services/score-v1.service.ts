@@ -69,7 +69,7 @@ export class ScoreV1Service {
       }
 
       var ratings: number[] = [];
-      const predictions = racePredictions[race.id];
+      const predictions = racePredictions[race.id] ?? {};
       const racePredictionsScores: racePredictionScores = {};
 
       var participants = Object.keys(predictions);
@@ -169,7 +169,8 @@ export class ScoreV1Service {
     var targetTeam = this.raceDataService.DriverToTeam(year, id, target);
     var predictionTeam = this.raceDataService.DriverToTeam(year, id, prediction);
 
-    if (targetTeam === predictionTeam) {
+    // 'unknown' = not in drivers.json; two unknowns aren't teammates.
+    if (targetTeam !== 'unknown' && targetTeam === predictionTeam) {
       return 1;
     }
 
@@ -189,7 +190,7 @@ export class ScoreV1Service {
 
     var predictionTeam = this.raceDataService.DriverToTeam(year, id, prediction);
 
-    if (dnfTeams.indexOf(predictionTeam) != -1) {
+    if (predictionTeam !== 'unknown' && dnfTeams.indexOf(predictionTeam) != -1) {
       return 1;
     }
 
