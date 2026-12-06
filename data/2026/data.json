@@ -1,4 +1,5 @@
 {
+  "finished": true,
   "predictions": {
     "0": {
       "Pidgeons": {
@@ -959,31 +960,36 @@
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 7
       },
       "Morrigan": {
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 20
+        "drivers": 20,
+        "rating": 7
       },
       "Alice": {
         "dnf": "Bottas",
         "winner": "Antonelli",
         "flags": 0,
-        "drivers": 21
+        "drivers": 21,
+        "rating": 6
       },
       "Shaun": {
         "dnf": "Stroll",
         "winner": "Verstappen",
         "flags": 1,
-        "drivers": 18
+        "drivers": 18,
+        "rating": 7
       },
       "Ben": {
         "dnf": "Alonso",
         "winner": "Verstappen",
         "flags": 2,
-        "drivers": 17
+        "drivers": 17,
+        "rating": 7
       }
     }
   },
@@ -1367,16 +1373,17 @@
     },
     {
       "id": 24,
-      "flags": 1,
-      "drivers": 20,
-      "winner": "",
-      "team": "",
+      "flags": 2,
+      "drivers": 19,
+      "winner": "Verstappen",
+      "team": "Red Bull Racing",
       "dnfs": [
         "Lindblad",
-        "Bottas"
+        "Bottas",
+        "Bortoleto"
       ],
       "race": "Abu Dhabi",
-      "status": "started",
+      "status": "finished",
       "title": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2026"
     }
   ]
