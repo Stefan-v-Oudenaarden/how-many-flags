@@ -85,7 +85,11 @@ export class ScoreV1Service {
         let dnfScore = 0;
         let winnerScore = 0;
 
-        if (prediction.flags) {
+        // An untouched "Add race" placeholder (all falsy) is no prediction; otherwise 0 flags is a real pick.
+        const untouched =
+          !prediction.flags && !prediction.drivers && !prediction.winner && !prediction.dnf;
+
+        if (!untouched && prediction.flags != null) {
           flagScore = this.CalculateFlagsScore(race.flags, prediction.flags);
         }
 

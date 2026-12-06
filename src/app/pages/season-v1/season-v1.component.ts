@@ -95,8 +95,22 @@ export class SeasonV1Component {
   public seasonScores = signal<seasonPredictionScores>({});
   public totalScores = signal<totalPredictionScores>({});
   public raceRatings = signal<seasonRaceRatings>({});
-  public maxRaceRating = signal<number>(Number.MAX_VALUE);
-  public minRaceRating = signal<number>(Number.MIN_VALUE);
+  // Top 3 distinct ratings in green, bottom 3 in red; most vivid at the extremes. Ties share a shade.
+  public raceRatingClass = computed(() => {
+    const TOP = ['text-green-500 font-bold', 'text-green-600', 'text-green-700'];
+    const BOTTOM = ['text-red-500 font-bold', 'text-red-600', 'text-red-700'];
+    const ratings = this.raceRatings();
+    const distinct = [...new Set(Object.values(ratings).filter((r) => !Number.isNaN(r)))].sort(
+      (a, b) => b - a,
+    );
+    const classes: Record<string, string> = {};
+    for (const [id, r] of Object.entries(ratings)) {
+      const fromTop = distinct.indexOf(r);
+      const fromBottom = distinct.length - 1 - fromTop;
+      classes[id] = TOP[fromTop] ?? BOTTOM[fromBottom] ?? '';
+    }
+    return classes;
+  });
   // CDK Breakpoints.Small/XSmall upper bound.
   private smallPhoneQuery = matchMedia('(max-width: 959.98px)');
 
@@ -183,19 +197,6 @@ export class SeasonV1Component {
     this.seasonScores.set(scores.seasonScores);
     this.totalScores.set(scores.totalScores);
     this.raceRatings.set(scores.seasonRatings);
-
-    let allRatings: number[] = [];
-
-    for (const i in this.raceRatings()) {
-      const r = this.raceRatings()[i];
-      if (!Number.isNaN(r)) {
-        allRatings.push(r);
-      }
-    }
-    allRatings.sort((a, b) => a - b);
-
-    this.maxRaceRating.set(allRatings[allRatings.length - 1]);
-    this.minRaceRating.set(allRatings[0]);
   }
 
   listToHtmlString(items: string[]): string {

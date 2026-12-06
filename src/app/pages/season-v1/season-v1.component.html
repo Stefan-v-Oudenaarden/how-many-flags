@@ -344,6 +344,11 @@
       <div hlmTabsContent="Last Race">
         @if (raceDataService.DataLoaded()) {
           <h1 class="text-4xl font-bold text-gray-800 mb-2">{{ lastRaceResults().race }}</h1>
+          @if (lastRaceResults().title) {
+            <p class="-mt-1 mb-2 text-sm uppercase tracking-wide text-gray-500">
+              {{ lastRaceResults().title }}
+            </p>
+          }
           <app-race-view-v1
             [scores]="lastRaceScores()"
             [results]="lastRaceResults()"
@@ -590,16 +595,7 @@
                       @if (raceRatings()[race.id] && raceRatings()[race.id] > 0) {
                         <tr>
                           <td class="px-3 py-2 font-semibold">Rating</td>
-                          <td
-                            class="px-3 py-2"
-                            [class]="{
-                              'text-red-500': raceRatings()[race.id] == minRaceRating(),
-                              'text-green-500': raceRatings()[race.id] == maxRaceRating(),
-                              'font-bold':
-                                raceRatings()[race.id] == maxRaceRating() ||
-                                raceRatings()[race.id] == minRaceRating(),
-                            }"
-                          >
+                          <td class="px-3 py-2" [class]="raceRatingClass()[race.id]">
                             {{ raceRatings()[race.id] }}
                           </td>
                         </tr>
@@ -709,6 +705,11 @@
       <h3 class="text-lg md:text-4xl bold">
         {{ displayedRaceResults().race }}
       </h3>
+      @if (displayedRaceResults().title) {
+        <p class="text-xs md:text-sm uppercase tracking-wide text-gray-500">
+          {{ displayedRaceResults().title }}
+        </p>
+      }
 
       <app-race-view-v1
         [scores]="displayedRaceScores()"

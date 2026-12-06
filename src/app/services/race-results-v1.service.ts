@@ -21,6 +21,7 @@ export type SeasonResultV1 = RaceResultV1[];
 
 export type RaceResultV1 = {
   race: string;
+  title?: string;
   id: number;
   flags: number;
   drivers: number;

@@ -5,13 +5,13 @@ import { ScoreblockV1Component } from '../scoreblock-v1/scoreblock-v1.component'
 import { isEmpty } from 'rxjs';
 import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideAlertTriangle } from '@ng-icons/lucide';
+import { lucideAlertTriangle, lucideXSquare } from '@ng-icons/lucide';
 import { HlmIcon } from '@spartan-ng/helm/icon';
 
 @Component({
   selector: 'app-race-view-v1',
   imports: [ScoreblockV1Component, HlmEmptyImports, HlmIcon, NgIcon, HlmEmptyImports],
-  providers: [provideIcons({ lucideAlertTriangle })],
+  providers: [provideIcons({ lucideAlertTriangle, lucideXSquare })],
   templateUrl: './race-view-v1.component.html',
   styleUrl: './race-view-v1.component.css',
 })
